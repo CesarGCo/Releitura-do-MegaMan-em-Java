@@ -41,12 +41,9 @@ public abstract class GameEntity extends GameElement {
     private Animation deathAnimation;
     private Clip deathSound;
 
-    // --- MODIFICATION START: New variables for the slow effect ---
+    // NOVAS VARIÁVEIS
     private boolean isSlowed = false;
-    private float originalSpeedX;
-    private float originalSpeedY;
     private Timer slowEffectTimer;
-    // --- MODIFICATION END ---
 
     public GameEntity(float x, float y, int width, int height, float mass, int amountLife, GameState gameState) {
         super(x, y, gameState);
@@ -229,22 +226,16 @@ public abstract class GameEntity extends GameElement {
 
 
     protected void applySlowEffect(int durationMs) {
-        // Only save the original speed if the entity is not already slowed down
-        this.setSpeedX(this.getSpeedX() * 0.0f);
-        this.setSpeedX(this.getSpeedY() * 0.0f);
+        // Reduz a velocidade pela metade
+        this.setSpeedX(this.getSpeedX() / 2.0f);
         if (!isSlowed) {
-            this.originalSpeedX = this.getSpeedX();
-            this.originalSpeedY = this.getSpeedY();
-             // Reduce speed by 50%
             this.isSlowed = true;
         }
 
-        // If a slow timer is already running, stop it to reset its duration
         if (slowEffectTimer != null && slowEffectTimer.isRunning()) {
             slowEffectTimer.stop();
         }
 
-        // Create and start a new timer to restore the speed
         slowEffectTimer = new Timer(durationMs, (ActionEvent e) -> {
             restoreSpeed();
         });
@@ -252,12 +243,8 @@ public abstract class GameEntity extends GameElement {
         slowEffectTimer.start();
     }
 
-    /**
-     * Restores the entity's speed to its original value.
-     */
     protected void restoreSpeed() {
-        this.setSpeedX(this.originalSpeedX);
-        this.setSpeedY(this.originalSpeedY);
+        this.setSpeedX(-1f);
         this.isSlowed = false;
         if (slowEffectTimer != null) {
             slowEffectTimer.stop();

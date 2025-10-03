@@ -27,7 +27,7 @@ public class Rabbit extends DumbGameEntity {
         jumpingAnim = DataLoader.getInstance().getAnimation("robbit_jumping");
         idleAnim = DataLoader.getInstance().getAnimation("robbit_idle");
         setDeathAnimation(DataLoader.getInstance().getAnimation("explosion_effect"));
-        setSpeedX(-0.5f);
+        setSpeedX(-1f);
         setSpeedY(0.0f);
         isJumping = false;
         stateStartTime = System.currentTimeMillis();
