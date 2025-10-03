@@ -1,4 +1,4 @@
-49
+57
 mega_man_idle
 mega_man_idle1 200000000 mega_man_idle2 200000000 mega_man_idle3 200000000
 
@@ -86,6 +86,27 @@ water_mega_man_shooting_jumping1 200000000
 water_mega_man_hurt
 water_mega_man_hurt1 70000000 water_mega_man_hurt2 70000000
 
+shadow_mega_man_idle
+shadow_mega_man_idle1 200000000 shadow_mega_man_idle2 200000000 shadow_mega_man_idle3 200000000
+
+shadow_mega_man_running
+shadow_mega_man_running1 200000000 shadow_mega_man_running2 200000000 shadow_mega_man_running3 200000000
+
+shadow_mega_man_jump
+shadow_mega_man_jumping1 200000000
+
+shadow_mega_man_shooting
+shadow_mega_man_shooting1 200000000
+
+shadow_mega_man_shooting_running
+shadow_mega_man_shooting_running1 200000000 shadow_mega_man_shooting_running2 200000000 shadow_mega_man_shooting_running3 200000000
+
+shadow_mega_man_shooting_jumping
+shadow_mega_man_shooting_jumping1 200000000
+
+shadow_mega_man_hurt
+shadow_mega_man_hurt1 70000000 shadow_mega_man_hurt2 70000000
+
 plasma_bullet
 plasma_bullet1 70000000
 
@@ -130,6 +151,9 @@ wood_man_leaf_shield_throw1 70000000 wood_man_leaf_shield_throw2 70000000
 
 fire_bullet
 fire_bullet1 70000000 fire_bullet2 70000000 fire_bullet3 70000000
+
+shadow_bullet
+shadow_bullet1 70000000 
 
 water_bullet
 water_bullet1 70000000 water_bullet2 70000000 water_bullet3 70000000
