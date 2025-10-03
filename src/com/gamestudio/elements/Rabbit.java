@@ -126,6 +126,17 @@ public class Rabbit extends DumbGameEntity {
         move();
     }
 
+    @Override
+    protected void applySlowEffect(int durationMs){
+        super.applySlowEffect(durationMs);
+    }
+
+    @Override
+    protected void restoreSpeed(){
+        super.restoreSpeed();
+    }   
+
+    
     // Verifica se houve colisão com alguma entidade inimiga
     @Override
     public Rectangle getBoundForCollisionWithEnemy() {

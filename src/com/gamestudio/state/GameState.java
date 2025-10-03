@@ -286,6 +286,14 @@ public class GameState extends State {
                     transformationStartTime = System.currentTimeMillis();
                 }
                 break;
+
+            case KeyEvent.VK_P: // Transformação para Shadow Mega Man
+                if (!isOnCooldown && !isTransformed) {
+                    switchToShadowMegaMan();
+                    isTransformed = true;
+                    transformationStartTime = System.currentTimeMillis();
+                }
+                break;
             case KeyEvent.VK_E: // Transformação para Eletric Mega Man
                 if (!isOnCooldown && !isTransformed) {
                     switchToEletricMegaMan();
@@ -326,8 +334,24 @@ public class GameState extends State {
         gameEntityManager.addObject(megaMan);
     }
 
+    private void switchToShadowMegaMan() {
+        System.out.println("SHADOW MEGA MAN");
+        ShadowMegaMan shadowMegaman = new ShadowMegaMan(
+                (int) megaMan.getPosX(),
+                (int) megaMan.getPosY(),
+                this
+        );
+        shadowMegaman.setAmountLife(megaMan.getAmountLife());
+        shadowMegaman.setCurrentState(megaMan.getCurrentState());
+        shadowMegaman.setDirection(megaMan.getDirection());
+        gameEntityManager.RemoveObject(megaMan);
+        megaMan = shadowMegaman;
+        gameEntityManager.addObject(megaMan);
+    }
+
     // Troca o personagem para o Eletric Mega Man
     private void switchToEletricMegaMan() {
+        System.out.println("Switch to eletric mega man");
         EletricMegaMan eletricMegaMan = new EletricMegaMan(
                 (int) megaMan.getPosX(),
                 (int) megaMan.getPosY(),

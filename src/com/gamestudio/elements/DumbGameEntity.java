@@ -32,4 +32,14 @@ public abstract class DumbGameEntity extends GameEntity {
     // Desenha a entidade na tela
     @Override
     public abstract void draw(Graphics2D g2);
+
+    @Override
+    protected void applySlowEffect(int durationMs){
+        super.applySlowEffect(durationMs);
+    }
+
+    @Override
+    protected void restoreSpeed(){
+        super.restoreSpeed();
+    }   
 }

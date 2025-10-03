@@ -5,6 +5,9 @@ import com.gamestudio.effect.Animation;
 import com.gamestudio.manager.DataLoader;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.awt.event.ActionEvent;
+
+import javax.swing.Timer;
 
 // Classe que represenat um inimifo da fase Wood man, caracterizado por ser um morcego
 public class Bat extends DumbGameEntity {
@@ -20,6 +23,8 @@ public class Bat extends DumbGameEntity {
 
     // Velocidade
     private float speed;
+    private boolean isSlowed = false;
+    private Timer slowEffectTimer;
 
     public Bat(int x, int y, GameState gameWorld) {
         super(x, y, 20, 20, 0, 2, gameWorld);
@@ -89,6 +94,41 @@ public class Bat extends DumbGameEntity {
             (int) (getPosY() - getHeight() / 2), 
             (int) getWidth(), 
             (int) getHeight());
+    }
+
+    public void setSpeed(float speed) {
+        this.speed = speed;
+    }
+
+    public float getSpeed() {
+        return speed;
+    }
+
+    @Override
+    protected void applySlowEffect(int durationMs) {
+        this.setSpeed(this.getSpeed() * 0.5f);
+        if (!isSlowed) {
+            this.isSlowed = true;
+        }
+
+        if (slowEffectTimer != null && slowEffectTimer.isRunning()) {
+            slowEffectTimer.stop();
+        }
+
+        slowEffectTimer = new Timer(durationMs, (ActionEvent e) -> {
+            this.restoreSpeed();
+        });
+        slowEffectTimer.setRepeats(false);
+        slowEffectTimer.start();
+    }
+
+    @Override
+    protected void restoreSpeed() {
+        this.setSpeed(0.3f);
+        this.isSlowed = false;
+        if (slowEffectTimer != null) {
+            slowEffectTimer.stop();
+        }
     }
 
     // Desenha o morcego na tela com base na ação atual
